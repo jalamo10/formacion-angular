@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, HostListener, inject, OnInit, viewChildren } from '@angular/core';
 import { CalculatorButtonComponent } from '../calculator-button/calculator-button.component';
-import { homedir } from 'os';
 import { CalculatorService } from '@/calculator/services/calculator.service';
 
 @Component({

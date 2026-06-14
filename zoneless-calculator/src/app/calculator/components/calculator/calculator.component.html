@@ -3,11 +3,11 @@
     <div class="w-full py-5 px-6 text-6xl text-white font-thin">
 
         @if(subResultText() !== '0') {
-            <span class="text-4xl"> {{ subResultText() }} {{ lastOperatorText() }} </span>
+            <span data-sub-result="sub-result-text" class="text-4xl"> {{ subResultText() }} {{ lastOperatorText() }} </span>
             <br />
         }
 
-        <span>{{ resultText() }}</span>
+        <span data-result="result-text">{{ resultText() }}</span>
     </div>
 </div>
 <div class="w-full bg-gradient-to-b from-indigo-400 to-indigo-500">

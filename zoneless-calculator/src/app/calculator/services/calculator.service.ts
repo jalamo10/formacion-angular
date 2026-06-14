@@ -23,7 +23,7 @@ export class CalculatorService {
 
         if (value === '=') {
             this.calculateResult();
-            
+
             return;
         }
 
@@ -38,6 +38,10 @@ export class CalculatorService {
             const currentValue = this.resultText();
             if (currentValue.length > 1) {
                 this.resultText.set(currentValue.slice(0, -1));
+                const newValue = this.resultText();
+                if (newValue === '' || newValue === '-') {
+                    this.resultText.set('0');
+                }
             } else {
                 this.resultText.set('0');
             }
@@ -52,17 +56,6 @@ export class CalculatorService {
             this.lastOperatorText.set(value);
             this.subResultText.set(this.resultText());
             this.resultText.set('0');
-            return;
-        }
-
-        //aplicar numeros
-        if ((numbers.includes(value) || value === '.') && !this.resultText().includes('.')) {
-            const currentValue = this.resultText();
-            if (currentValue === '0' && value !== '.') {
-                this.resultText.set(value);
-            } else {
-                this.resultText.set(currentValue + value);
-            }
             return;
         }
 
@@ -83,6 +76,31 @@ export class CalculatorService {
             return;
         }
 
+        if (this.resultText().length >= 10) {
+            console.warn('Invalid input length', value);
+            
+            return;
+        }
+
+        //aplicar numeros
+        if ((numbers.includes(value) || value === '.') && !this.resultText().includes('.')) {
+            const currentValue = this.resultText();
+            if (currentValue === '0' && value !== '.') {
+                this.resultText.set(value);
+            } else {
+                this.resultText.set(currentValue + value);
+            }
+            return;
+        }
+
+        if (value === '.') {
+            const currentValue = this.resultText();
+            if (!currentValue.includes('.')) {
+                this.resultText.set(currentValue + '.');
+            }
+            return;
+        }
+
         this.resultText.update(current => current + value);
 
     }
@@ -91,7 +109,7 @@ export class CalculatorService {
         const num1 = parseFloat(this.subResultText());
         const num2 = parseFloat(this.resultText());
         const operator = this.lastOperatorText();
-        
+
         let result: number;
 
         switch (operator) {
@@ -115,6 +133,6 @@ export class CalculatorService {
         this.resultText.set(result.toString());
         this.subResultText.set('0');
         this.lastOperatorText.set('+');
-    }   
+    }
 
 }
